@@ -23,4 +23,5 @@ python -m unittest tests/test_generate_artifacts.py -q
 
 - No model weights are included; checkpoints are fetched via Hugging Face (`mlx-community/Qwen4-35B-A3B-4bit-text` and `mlx-community/Qwen3.5-4B-bf16`, SHA `491fdc7c087b`).
 - Optional `mlx-community/Qwen3.5-35B-A3B-4bit` (`19.016 GiB`) is deferred due to local disk headroom.
-- Absolute local path strings in copied metadata fields of `results/qwen4_combined_stack.json` and `results/qwen4_pass2_lead1_ple.json` are redacted to `<LOCAL_PATH_REDACTED>` (all numerical metrics remain untouched).
+- Absolute local path strings in copied metadata fields of `results/qwen4_combined_stack.json` are redacted to `<LOCAL_PATH_REDACTED>` (all numerical metrics remain untouched).
+- **License:** Apache-2.0 for code; `CC-BY-4.0` for manuscript (`paper/paper.tex`, `paper/paper.pdf`, `paper/figures/`) and archived result datasets (`results/*.json`). See `LICENSE`.
