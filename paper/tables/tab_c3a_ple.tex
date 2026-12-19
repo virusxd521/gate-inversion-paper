@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Claim~3a (Mechanism~II: Normalization-Induced Scalar Gate Erasure in Layer-1 PLE). Top block: Pass-2 architectural decomposition (WikiText-2 English $\cos_{\text{offdiag}}$ / $\|\mathrm{conv}\|$: baseline $0.1582$ / $0.776$) demonstrating that removing \texttt{norm\_conv} rescaling collapses $\|\mathrm{conv}\|$ by $76\times$ ($0.776 \to 0.010$) and matches dropping \texttt{short\_conv} outright. Bottom block: Killgate causal controls (3-domain mean $\cos_{\text{offdiag}}$ / $\|\mathrm{conv}\|$: baseline $0.1442$ / $0.773$; GSM8K $N=200$, ARC $N=200$, Holm family $m=11$) comparing the $11.52$\,GB table against $4$\,KB constant replacements and the direct Theorem~1 intervention \texttt{ple\_gate\_respecting\_norm} ($\alpha \cdot \mathrm{RMSNorm}(v)$). Conditionally expanded GSM8K $N=500$ (baseline $94.0\%$): \texttt{ple\_4kb\_mean} achieves $88.0\%$ ($-6.0$\,pp, $p=0.0001$, $p_{\text{Holm}}=0.0004$; held-out $N=300$ \texttt{idx}~200--499: $88.3\%$ vs.\ $94.3\%$, $-6.0$\,pp, $p=0.0009$, $p_{\text{Holm}}=0.0036$).}
+\label{tab:c3a_ple}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Condition (Table Footprint)} & \textbf{Eng PPL} & \textbf{Math PPL} & \textbf{Py PPL} & $\cos_{\text{offdiag}}$ & \textbf{$\|\mathrm{conv}\|$} & \textbf{GSM8K} & \textbf{ARC} \\
+\midrule
+Baseline full PLE ($11.52$\,GB) & 10.03 & 1.61 & 3.93 & 0.1582 & 0.776 & 93.5\% & 91.0\% \\
+Pass-2: \texttt{gated\_only\_no\_conv} (drop \texttt{short\_conv}) & 19.79 & 2.35 & 6.38 & 0.4357 & 0.000 & --- & --- \\
+Pass-2: \texttt{no\_norm\_conv\_rescaling} (drop $1/\mathrm{RMS}$) & 19.50 & 2.29 & 6.37 & 0.4352 & 0.010 & --- & --- \\
+Pass-2: \texttt{conv\_only\_no\_gated\_skip} (drop \texttt{gated}) & 53.45 & 5.84 & 8.24 & 0.2961 & 0.776 & --- & --- \\
+Pass-2: \texttt{bigram\_only} ($5.76$\,GB, heads 0--7) & 36.57 & 5.80 & 8.07 & 0.1906 & 0.715 & --- & --- \\
+Pass-2: \texttt{trigram\_only} ($5.76$\,GB, heads 8--15) & 101.70 & 8.42 & 12.23 & 0.1847 & 0.714 & --- & --- \\
+\midrule
+\texttt{no\_ple} ($0$\,B, total removal) & 179.98 & 26.67 & 36.29 & 0.5805 & 0.000 & 0.0\% (-93.5) & 31.5\% (-59.5) \\
+\texttt{shuffled\_ngram\_emb} ($11.52$\,GB, random IDs) & 19.03 & 3.50 & 5.29 & 0.1427 & 0.782 & 89.0\% (-4.5) & 91.5\% (+0.5) \\
+\texttt{ple\_4kb\_mean} ($4$\,KB, Eng chunk-0 mean) & 22.62 & 3.78 & 6.68 & 0.2004 & 0.983 & 87.5\% (-6.0) & 90.0\% (-1.0) \\
+\texttt{ple\_4kb\_table\_mean} ($4$\,KB, data-free table mean) & 73.42 & 9.14 & 13.36 & 0.1760 & 1.202 & 35.0\% (-58.5) & 71.5\% (-19.5) \\
+\texttt{ple\_4kb\_rand\_norm\_matched} ($4$\,KB, RMS-matched rand) & 581.80 & 142.76 & 364.54 & 0.7774 & 0.512 & 0.5\% (-93.0) & 24.5\% (-66.5) \\
+\texttt{ple\_gate\_respecting\_norm} ($\alpha \cdot \mathrm{RMSNorm}(v)$) & 19.21 & 2.24 & 6.09 & 0.4633 & 0.042 & 70.5\% (-23.0) & 89.5\% (-1.5) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

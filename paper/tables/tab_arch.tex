@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Gating anatomy and active decode bandwidth census of \texttt{Qwen4-35B-A3B-4bit-text} ($40$ layers: $30$ GatedDeltaNet + $10$ QSA at $3{:}1$ cadence, $d=2048$, $4$-stream Gated Residual, Layer-1 PLE; total stored weight footprint 31.26\,GB, active per-token decode bandwidth 1.902\,GB/tok). Every component carrying a learned multiplicative gate is audited in this work.}
+\label{tab:arch}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Subsystem} & \textbf{Gate Mechanism} & \textbf{Stored (GB)} & \textbf{Active (MB/tok)} & \textbf{Active \%} \\
+\midrule
+GatedDeltaNet (30 linear layers) & $\sigma(z)$ output gate (per-ch.) & 0.57 & 570.4 & 29.99\% \\
+Routed MoE Experts ($256\text{E}$, top-$8$) & Softmax router ($k=8/256$) & 18.12 & 566.2 & 29.77\% \\
+Language Model Head ($248{,}320 \times 2048$) & Untied linear projection & 0.29 & 286.1 & 15.04\% \\
+Token Embeddings ($248{,}320 \times 2048$) & Untied lookup table & 0.29 & $<0.01$ & $0.00\%$ \\
+Hyper-Connections (4-stream GR) & Dynamic read/inject $\sigma$-gates & 0.19 & 193.9 & 10.19\% \\
+Qwen Sparse Attention (10 QSA layers) & $\sigma(\text{gate})$ post-SDPA (per-ch.) & 0.16 & 160.7 & 8.45\% \\
+Shared Experts + Routers & $\sigma$-gated shared MLP & 0.11 & 112.8 & 5.93\% \\
+Layer-1 PLE Tables (16 $N$-gram heads) & Scalar $\alpha_{t,s}$ pre-\texttt{norm\_conv} & 11.52 & $<0.01$ (mmap) & $0.00\%$ \\
+Layer-1 PLE Projections \& \texttt{conv1d} & Depthwise $k=4$, dilation $3$ & 0.01 & 11.9 & 0.63\% \\
+\midrule
+\textbf{Total (Non-MoE: 70.23\%)} & \textbf{4-gate hybrid stack} & \textbf{31.26} & \textbf{1902.0} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,123 @@
+\begin{thebibliography}{10}
+
+\bibitem{cheng2026engram}
+Xin Cheng, Wangding Zeng, Damai Dai, Qinyu Chen, Bingxuan Wang, Zhenda Xie, Kezhao Huang, Xingkai Yu, Zhewen Hao, Han Zhang, Yukun Li, Huishuai Zhang, Dongyan Zhao, and Wenfeng Liang.
+\newblock Conditional memory via scalable lookup: A new axis of sparsity for large language models.
+\newblock In {\em Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 4968--4990, 2026.
+\newblock arXiv:2601.07372.
+
+\bibitem{clark2018arc}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord.
+\newblock Think you have solved question answering? try {ARC}, the {AI2} reasoning challenge.
+\newblock {\em arXiv preprint arXiv:1803.05457}, 2018.
+
+\bibitem{cobbe2021gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman.
+\newblock Training verifiers to solve math word problems.
+\newblock {\em arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\bibitem{kozyrev2026gdn4bit}
+Sergii Kozyrev and Davyd Maiboroda.
+\newblock Why gated deltanet survives 4-bit quantization: {NVFP4} {W4A4} for the recurrent half of a hybrid 27b {LLM}.
+\newblock {\em arXiv preprint arXiv:2609.04098}, 2026.
+
+\bibitem{laitenberger2026gateskip}
+Filipe Laitenberger, Dawid Kopiczko, Cees G.~M. Snoek, and Yuki~M. Asano.
+\newblock What layers when: Learning to skip compute in {LLMs} with residual gates.
+\newblock In {\em International Conference on Learning Representations (ICLR)}, 2026.
+\newblock arXiv:2510.13876.
+
+\bibitem{mao2026magc}
+Minjia Mao, Shi Chen, Bowen Yin, and Xiao Fang.
+\newblock Massive activation gating channel in large language models.
+\newblock {\em arXiv preprint arXiv:2610.07661}, 2026.
+
+\bibitem{mcnemar1947note}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated proportions or percentages.
+\newblock {\em Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{men2025shortgpt}
+Xin Men, Mingyu Xu, Qingyu Zhang, Qianhao Yuan, Bingning Wang, Hongyu Lin, Yaojie Lu, Xianpei Han, and Weipeng Chen.
+\newblock {ShortGPT}: Layers in large language models are more redundant than you expect.
+\newblock In {\em Findings of the Association for Computational Linguistics: ACL 2025}, pages 20192--20204, 2025.
+\newblock arXiv:2403.03853.
+
+\bibitem{merity2017wikitext}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
+\newblock Pointer sentinel mixture models.
+\newblock In {\em International Conference on Learning Representations (ICLR)}, 2017.
+\newblock arXiv:1609.07843.
+
+\bibitem{qwen2026next38}
+Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang, Huaqing Zhang, Rui Men, Bochao Mao, Chengruidong Zhang, Fan Zhou, Hao Luo, Haofeng Huang, Haoran Lian, Haoyan Huang, Hongqing Chen, Jianwei Zhang, Jing Xu, Junjie Wang, Langshi Chen, Liangyu Wang, Linlang Jiang, Man Yuan, Minmin Sun, Peng Jin, Siqi Zhang, Siyu Wang, Xingzhang Ren, Yakai Wang, Yi~Zhang, Yiming Dong, Yizhong Cao, Yubo Ma, Yunfei Mao, Bo~Zheng, and Dayiheng Liu.
+\newblock On the design of {Qwen3.8-Next} architecture: Evaluation, efficiency, and training stability.
+\newblock {\em arXiv preprint arXiv:2608.30320}, 2026.
+
+\bibitem{qiu2025gated}
+Zihan Qiu, Zekun Wang, Bo~Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men, Le~Yu, Fei Huang, Suozhi Huang, Dayiheng Liu, Jingren Zhou, and Junyang Lin.
+\newblock Gated attention for large language models: Non-linearity, sparsity, and attention-sink-free.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}, 2025.
+\newblock Best Paper Award; arXiv:2505.06708.
+
+\bibitem{qwen2026qwen35}
+{Qwen Team}.
+\newblock {Qwen3.5} open-weight model series ({Qwen3.5-35B-A3B} and {Qwen3.5-4B}).
+\newblock Hugging Face Hub (\texttt{Qwen/Qwen3.5-35B-A3B}, \texttt{Qwen/Qwen3.5-4B}), 2026.
+
+\bibitem{qwen2026qwen4}
+{Qwen Team}.
+\newblock {Qwen4-35B-A3B} open-weight model release.
+\newblock Hugging Face Hub (\texttt{Qwen/Qwen4-35B-A3B}; MLX 4-bit text checkpoint \texttt{mlx-community/Qwen4-35B-A3B-4bit-text}), 2026.
+
+\bibitem{saikumar2025gatenorm}
+Dhananjay Saikumar and Blesson Varghese.
+\newblock Data-free pruning of self-attention layers in {LLMs}.
+\newblock {\em arXiv preprint arXiv:2512.20636}, 2025.
+
+\bibitem{su2026hybridma}
+Zunhai Su, Bohan Sun, Xialie Zhuang, Shuibai Zhang, He~Xiao, Hui Shen, Jing Xiong, Hengyuan Zhang, Zhongzhu Zhou, Tiantian Zhang, Ngai Wong, and Chuan-Wei Kuo.
+\newblock Massive activations in hybrid linear attention large language models: Pre-attention spikes and inter-spike plateaus.
+\newblock {\em arXiv preprint arXiv:2608.12149}, 2026.
+
+\bibitem{sun2024massive}
+Mingjie Sun, Xinlei Chen, J.~Zico Kolter, and Zhuang Liu.
+\newblock Massive activations in large language models.
+\newblock In {\em First Conference on Language Modeling (COLM)}, 2024.
+\newblock arXiv:2402.17762.
+
+\bibitem{wang2025fewerlayers}
+Keyu Wang, Tian Lyu, Guinan Su, Lu~Yin, Marco Canini, Jonas Geiping, and Shiwei Liu.
+\newblock When fewer layers break more chains: Layer pruning harms test-time scaling in {LLMs}.
+\newblock {\em arXiv preprint arXiv:2510.22228}, 2025.
+
+\bibitem{xiao2024streamingllm}
+Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis.
+\newblock Efficient streaming language models with attention sinks.
+\newblock In {\em International Conference on Learning Representations (ICLR)}, 2024.
+\newblock arXiv:2309.17453.
+
+\bibitem{yang2025gateddeltanet}
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh.
+\newblock Gated delta networks: Improving {Mamba2} with delta rule.
+\newblock In {\em International Conference on Learning Representations (ICLR)}, 2025.
+\newblock arXiv:2412.06464.
+
+\bibitem{zhang2019rmsnorm}
+Biao Zhang and Rico Sennrich.
+\newblock Root mean square layer normalization.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}, 2019.
+\newblock arXiv:1910.07467.
+
+\bibitem{zhu2025hyperconnections}
+Defa Zhu, Hongzhi Huang, Zihao Huang, Yutao Zeng, Yunyao Mao, Banggu Wu, Qiyang Min, and Xun Zhou.
+\newblock Hyper-connections.
+\newblock In {\em International Conference on Learning Representations (ICLR)}, 2025.
+\newblock arXiv:2409.19606.
+
+\end{thebibliography}

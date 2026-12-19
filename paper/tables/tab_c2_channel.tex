@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Claim~2 (Dynamic Per-Token Channel Masking $<0.1$ vs.\ Exact Per-Token Matched-Sparsity Random and Pre-Gate Magnitude Controls). Masks are computed dynamically per token via \texttt{argsort} ($0$ static weights removable). Every matched control zeros the exact same channel count $k_0(t)$ per token and layer ($0$ per-token mismatches verified across all layers; cumulative drop rates shown for PPL drift slightly across arms because upstream masks shift downstream gate counts). ARC $p_{\text{Holm}}$ adjusts across the Claim~2 ARC family ($m=10$); GSM8K Holm family ($m=10$) is reported in text. Primary rows report pinned $N=200$ (\texttt{idx}~0--199); head-to-head \texttt{dn\_z\_lt\_01} vs.\ \texttt{dn\_pregate\_mag\_matched} at $N=200$ is GSM8K $-4.5$\,pp (raw $p=0.035$, $p_{\text{Holm}}=0.281$) and ARC $-5.0$\,pp (raw $p=0.041$, $p_{\text{Holm}}=0.331$). Conditionally expanded GSM8K $N=500$ (baseline $94.0\%$): \texttt{dn\_z\_lt\_01} $91.4\%$ vs.\ \texttt{dn\_pregate\_mag\_matched} $94.8\%$ (pooled $N=500$: $-3.4$\,pp, $p=0.0060$, $p_{\text{Holm}}=0.018$; held-out $N=300$ \texttt{idx}~200--499 alone: $-2.7$\,pp, $p=0.115$, $p_{\text{Holm}}=0.346$; pre-gate controls untested on NIAH; GSM8K decode lengths also diverge across arms).}
+\label{tab:c2_channel}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Arm (Drop Rate \%)} & $\Delta$\textbf{Eng} & $\Delta$\textbf{Math} & $\Delta$\textbf{Py} & \textbf{GSM8K} ($\Delta$pp, $p$) & \textbf{ARC} ($\Delta$pp, $p$) & \textbf{ARC $p_{\text{Holm}}$} & \textbf{NIAH} ($\Delta$pp) \\
+\midrule
+GDN $\sigma(z) < 0.1 \to 0$ (\textit{gate-guided}) (22.6\%) & +0.485 & -0.0075 & +0.347 & 91.0\% (-2.5, 0.332) & 84.0\% (-7.0, 0.0043) & 0.039 & 99.2\% (-0.8) \\
+GDN matched-sparsity random (23.9\%) & +16.176 & +1.4396 & +3.435 & 46.5\% (-47.0, \ensuremath{2.63\times 10^{-25}}) & 78.5\% (-12.5, \ensuremath{4.13\times 10^{-5}}) & 0.0004 & 91.7\% (-8.3) \\
+GDN matched pre-gate $|\mathrm{RMSNorm}(u)|$ (25.8\%) & +1.098 & +0.0941 & +0.358 & 95.5\% (+2.0, 0.344) & 89.0\% (-2.0, 0.289) & 1.000 & --- \\
+\midrule
+QSA $\sigma(g) < 0.1 \to 0$ (\textit{gate-guided}) (8.8\%) & -0.266 & -0.0126 & -0.027 & 91.5\% (-2.0, 0.289) & 92.5\% (+1.5, 0.508) & 1.000 & 100.0\% (+0.0) \\
+QSA matched-sparsity random (9.0\%) & +0.309 & -0.0029 & -0.031 & 91.0\% (-2.5, 0.359) & 92.0\% (+1.0, 0.727) & 1.000 & 100.0\% (+0.0) \\
+QSA matched pre-gate $|\mathrm{SDPA}(Q,K,V)|$ (9.1\%) & +0.016 & -0.0096 & -0.007 & 92.5\% (-1.0, 0.774) & 90.5\% (-0.5, 1.000) & 1.000 & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

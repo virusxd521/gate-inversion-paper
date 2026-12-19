@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\caption{Claim~4 Cross-Model Replication on \texttt{mlx-community/Qwen3.5-4B-bf16} (32 layers: 24 GatedDeltaNet + 8 full Attention). Layer skips are auto-selected strictly from passive gate census (top-$2$ quietest vs.\ top-$2$ widest-open, L0 excluded; zero cherry-picking). Baseline row shows absolute PPL (Eng~12.25, Math~3.05, Py~3.93); other rows report $\Delta$PPL. GSM8K ($N=200$) and ARC-Challenge ($N=200$) report accuracy (\%) with paired $\Delta$pp, exact McNemar $p$, and Holm-adjusted $p_{\text{Holm}}$ ($m_{\text{GSM}}=29$, $m_{\text{ARC}}=29$). PPL drop \% shown in parentheses (ARC Attention drop rates are $41.6\text{--}44.0\%$; GSM8K $30.0\text{--}30.5\%$). Full-layer skip sweep English $\Delta$PPL Spearman: Attn $\rho=+0.60$ ($p=0.135$); non-L0 GDN $\rho=-0.22$ ($p=0.309$).}
+\label{tab:c4_qwen35}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Intervention (Info / Drop \%)} & $\Delta$\textbf{Eng} & $\Delta$\textbf{Math} & $\Delta$\textbf{Py} & \textbf{GSM8K} ($\Delta$pp, $p$) & \textbf{GSM $p_{\text{Holm}}$} & \textbf{ARC} ($\Delta$pp, $p$) & \textbf{ARC $p_{\text{Holm}}$} \\
+\midrule
+Baseline (unperturbed) & 12.25 & 3.05 & 3.93 & 90.0\% & --- & 91.0\% & --- \\
+\midrule
+Skip Attn L3 (\textit{quiet 1}) ($\bar{g}=0.046$) & +1.560 & +0.1051 & +0.487 & 87.0\% (-3.0, 0.286) & 1.000 & 89.5\% (-1.5, 0.549) & 1.000 \\
+Skip Attn L7 (\textit{quiet 2}) ($\bar{g}=0.174$) & +0.719 & +0.1007 & +0.168 & 82.0\% (-8.0, 0.0052) & 0.104 & 91.5\% (+0.5, 1.000) & 1.000 \\
+Skip Attn L11 (\textit{open 1}) ($\bar{g}=0.239$) & +0.781 & +0.1405 & +0.236 & 77.0\% (-13.0, \ensuremath{2.56\times 10^{-6}}) & \ensuremath{6.90\times 10^{-5}} & 86.0\% (-5.0, 0.021) & 0.574 \\
+Skip Attn L27 (\textit{open 2}) ($\bar{g}=0.285$) & +1.980 & +0.1203 & +0.279 & 86.0\% (-4.0, 0.077) & 1.000 & 91.5\% (+0.5, 1.000) & 1.000 \\
+Skip GDN L1 (\textit{quiet 1}) ($\overline{|\mathrm{SiLU}|}=0.181$) & +2.166 & +0.2867 & +0.552 & 90.0\% (+0.0, 1.000) & 1.000 & 90.0\% (-1.0, 0.727) & 1.000 \\
+Skip GDN L2 (\textit{quiet 2}) ($\overline{|\mathrm{SiLU}|}=0.248$) & +1.302 & +0.1563 & +0.324 & 83.5\% (-6.5, 0.015) & 0.278 & 92.0\% (+1.0, 0.727) & 1.000 \\
+Skip GDN L18 (\textit{open 1}) ($\overline{|\mathrm{SiLU}|}=0.705$) & +0.575 & +0.1658 & +0.207 & 89.5\% (-0.5, 1.000) & 1.000 & 91.0\% (+0.0, 1.000) & 1.000 \\
+Skip GDN L17 (\textit{open 2}) ($\overline{|\mathrm{SiLU}|}=0.789$) & +0.253 & +0.0777 & +0.129 & 91.5\% (+1.5, 0.629) & 1.000 & 91.0\% (+0.0, 1.000) & 1.000 \\
+\midrule
+GDN $|\mathrm{SiLU}(z)| < 0.1 \to 0$ (\textit{primary}) (20.9\%) & +0.134 & +0.0588 & +0.080 & 85.5\% (-4.5, 0.049) & 0.785 & 91.0\% (+0.0, 1.000) & 1.000 \\
+GDN $|\mathrm{SiLU}(z)|$ matched random (20.5\%) & +4.337 & +0.7471 & +0.863 & 81.0\% (-9.0, 0.0014) & 0.034 & 86.5\% (-4.5, 0.078) & 1.000 \\
+GDN $|\mathrm{SiLU}(z)|$ matched pre-gate (21.1\%) & +0.043 & +0.0068 & +0.019 & 86.0\% (-4.0, 0.039) & 0.694 & 90.5\% (-0.5, 1.000) & 1.000 \\
+GDN $\sigma(z) < 0.1 \to 0$ (\textit{secondary}) (15.0\%) & +2.983 & +0.2965 & +0.425 & 78.5\% (-11.5, 0.0001) & 0.0030 & 88.5\% (-2.5, 0.227) & 1.000 \\
+GDN $\sigma(z)$ matched random (15.9\%) & +1.877 & +0.2408 & +0.419 & 88.5\% (-1.5, 0.664) & 1.000 & 91.0\% (+0.0, 1.000) & 1.000 \\
+Attn $\sigma(g) < 0.1 \to 0$ (31.3\%) & +0.430 & +0.0615 & +0.168 & 83.0\% (-7.0, 0.0043) & 0.091 & 91.0\% (+0.0, 1.000) & 1.000 \\
+Attn matched random (31.3\%) & +5.900 & +0.4267 & +1.119 & 62.0\% (-28.0, \ensuremath{3.18\times 10^{-15}}) & \ensuremath{9.21\times 10^{-14}} & 82.5\% (-8.5, 0.0023) & 0.067 \\
+Attn matched pre-gate (32.5\%) & +0.642 & +0.0118 & +0.062 & 88.0\% (-2.0, 0.424) & 1.000 & 92.0\% (+1.0, 0.625) & 1.000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
